@@ -14,7 +14,7 @@ execute:
   output: true
   results: hide
   echo: false
-bibliography: "ahmedhelal3.bib"
+bibliography: ahmedhelal3.bib
 csl: "apa.csl"
 editor: visual
 ---

@@ -1,0 +1,219 @@
+---
+title: "Exercise 2: creating a document"
+author: "Pini Matteo"
+format: revealjs
+bibliography: ahmedhelal3.bib
+csl: apa.csl
+theme: serif
+footer: "matteo.pini@studenti.unipd.it"
+logo: arca2.png
+transition: zoom
+transition-speed: slow
+toc: true
+toc-title: Contents
+incremental: true
+execute:
+  echo: true
+  cache: true
+embed-resources: true
+slide-number: c/t
+---
+
+```{r}
+#| echo: false
+
+rm(list=ls())
+
+```
+
+
+
+## Loading the dataset
+
+``` {r}
+#| echo: false
+#| results: hide
+
+library(tidyverse)
+library(see)
+library(readxl)
+
+Sara_data<-read_excel("Sara_dataset.xls",col_names = TRUE)
+```
+
+<br>
+
+```{.r code-line-numbers="5"}
+library(tidyverse)
+library(see)
+library(readxl)
+
+Sara_data<-read_excel("Sara_dataset.xls",col_names = TRUE)
+```
+
+. . . 
+
+<br>
+
+::: {style="font-size:0.8em"}
+After using the function [read_excel]{style="color:steelblue;"} to load the dataset, we can start analising its variables.
+:::
+
+
+
+## Describing variables {auto-animate=true transition="zoom-in slide-out"}
+
+<br>
+
+```{r}
+#| results: hide
+
+glimpse(Sara_data)
+
+```
+
+## Describing variables {auto-animate=true .unlisted transition="zoom-in slide-out"}
+
+```{r}
+
+glimpse(Sara_data)
+
+```
+
+## {.unlisted .smaller transition="slide-in zoom-out"}
+
+<br>
+
+:::::: columns
+::::: {.column width="30%"}
+:::: {style="background-color:lightgray; color:darkslategray"}
+::: {.fragment .highlight-current-blue fragment-index=1}
+*gender*
+:::
+::: {.fragment .highlight-current-blue fragment-index=2}
+*major*
+:::
+::: {.fragment .highlight-current-blue fragment-index=3}
+*cond*
+:::
+::: {.fragment .highlight-current-blue fragment-index=4}
+*phobia*
+:::
+::: {.fragment .highlight-current-blue fragment-index=5}
+*prevmath*
+:::
+::: {.fragment .highlight-current-blue fragment-index=6}
+*mathquiz*
+:::
+::: {.fragment .highlight-current-blue fragment-index=7}
+*statquiz*
+:::
+[*hr base*]{.fragment .highlight-current-blue fragment-index=8}*,* [*hr pre*]{.fragment .highlight-current-blue fragment-index=9}*,* [*hr post*]{.fragment .highlight-current-blue fragment-index=10}
+
+<br>
+[*anx base*]{.fragment .highlight-current-blue fragment-index=11}*,* [*anx pre*]{.fragment .highlight-current-blue fragment-index=12}*,* [*anx post*]{.fragment .highlight-current-blue fragment-index=13}
+<br>
+<br>
+::::
+:::::
+
+::::: {.column width="70%"}
+:::: {style="color:darkslategray"}
+::: {.fragment .highlight-current-blue fragment-index=1}
+Participants’ gender
+:::
+::: {.fragment .highlight-current-blue fragment-index=2}
+Type of undergraduate degree obtained
+:::
+::: {.fragment .highlight-current-blue fragment-index=3}
+Experimental condition
+:::
+::: {.fragment .highlight-current-blue fragment-index=4}
+Self-reported fear of mathematics
+:::
+::: {.fragment .highlight-current-blue fragment-index=5}
+Number of mathematics courses previously attended
+:::
+::: {.fragment .highlight-current-blue fragment-index=6}
+Score on a mathematics pre-test
+:::
+::: {.fragment .highlight-current-blue fragment-index=7}
+Score on a statistics test
+:::
+Heart rate under [normal conditions]{.fragment .highlight-current-blue fragment-index=8}, [before]{.fragment .highlight-current-blue fragment-index=9} and [after]{.fragment .highlight-current-blue fragment-index=10} the test
+
+Anxiety test scores under [normal conditions]{.fragment .highlight-current-blue fragment-index=11}, [before]{.fragment .highlight-current-blue fragment-index=12} and [after]{.fragment .highlight-current-blue fragment-index=13} the test
+:::
+:::::
+::::::
+
+
+## Analising two variables {auto-animate=true .smaller transition="zoom-in slide-out"}
+
+::: {style="margin-top:200px"}
+We can try taking a look at a possible association between the type of degree obtained and the self-reported fear of mathematics using a boxplot:
+:::
+
+
+## Analising two variables {auto-animate=true .unlisted .smaller transition="zoom-in slide-out"}
+
+We can try taking a look at a possible association between the type of degree obtained and the self-reported fear of mathematics using a boxplot:
+
+
+```{r}
+#| fig-align: "center"
+#| output-location: fragment
+#| fig-width: 8
+#| fig-height: 3.5
+
+Sara_data$major<-as.factor(Sara_data$major)
+
+Sara_data |>
+  mutate(major=case_when(major=="1"~"psychology",major=="2"~"medicine",major=="3"~"biology",major=="4"~"sociology",major=="5"~"economics")) |>
+  ggplot(aes(x=phobia,y=major,fill = major)) + geom_boxplot(aes(group = major))
+
+```
+
+
+
+## Other possible associations {auto-animate=true transition="slide-in zoom-out"}
+
+. . .
+
+We'll analyse a possible association between the type of degree obtained and the scores in both the pre-test and the test using two half violin plots:
+
+## Other possible associations {auto-animate=true transition="slide-in zoom-out" .unlisted .smaller}
+
+::: {style="font-size:0.8em"}
+We'll analyse a possible association between the type of degree obtained and the scores in both the pre-test and the test using two half violin plots:
+:::
+
+
+```{r}
+#| warning: false
+#| output-location: column-fragment
+
+Sara_data |>
+  mutate(major=case_when(major=="1"~"psychology",
+                         major=="2"~"medicine",
+                         major=="3"~"biology",
+                         major=="4"~"sociology",
+                         major=="5"~"economics")) |>
+  ggplot(aes(x=mathquiz, y=major, fill = major)) + 
+  geom_violinhalf(aes(group = major))
+
+```
+
+```{r}
+#| output-location: column-fragment
+
+Sara_data |>
+  mutate(major=case_when(major=="1"~"psychology",
+                         major=="2"~"medicine",
+                         major=="3"~"biology",
+                         major=="4"~"sociology",
+                         major=="5"~"economics")) |>
+  ggplot(aes(x=statquiz ,y=major, fill = major)) + 
+  geom_violinhalf(aes(group = major))
+  
+```
