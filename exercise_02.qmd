@@ -170,7 +170,7 @@ Sara_data$major<-as.factor(Sara_data$major)
 
 Sara_data |>
   mutate(major=case_when(major=="1"~"psychology",major=="2"~"medicine",major=="3"~"biology",major=="4"~"sociology",major=="5"~"economics")) |>
-  ggplot(aes(x=phobia,y=major,fill = major)) + geom_boxplot(aes(group = major))
+  ggplot(aes(x=major,y=phobia,fill = major)) + geom_boxplot(aes(group = major))
 
 ```
 
